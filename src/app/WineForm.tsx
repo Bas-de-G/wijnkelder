@@ -4,21 +4,18 @@ import { useActionState, useState } from 'react';
 import Link from 'next/link';
 import { saveWine, type FormResult } from '@/lib/actions';
 import { WINE_TYPES, type Wine } from '@/lib/types';
+import { behoudInvoer } from './behoudInvoer';
 
 const EMPTY: FormResult = {};
 
 export function WineForm({ wine }: { wine?: Wine }) {
   const [result, action, pending] = useActionState(saveWine, EMPTY);
   const [sterren, setSterren] = useState(wine?.sterren ?? 0);
-  // Zodra de gebruiker bevestigt dat het echt een tweede regel moet worden,
-  // gaat dit veld mee en slaat de server de duplicaatcontrole over.
-  const [bevestigd, setBevestigd] = useState(false);
 
   return (
-    <form action={action}>
+    <form action={action} onSubmit={behoudInvoer(action)}>
       {wine && <input type="hidden" name="id" value={wine.id} />}
       <input type="hidden" name="sterren" value={sterren} />
-      {bevestigd && <input type="hidden" name="bevestigd" value="ja" />}
 
       <fieldset>
         <legend>Inventaris</legend>
@@ -155,7 +152,7 @@ export function WineForm({ wine }: { wine?: Wine }) {
 
       {result.error && <div className="notice" role="alert" style={{ marginBottom: 18 }}>{result.error}</div>}
 
-      {result.duplicaat && !bevestigd && (
+      {result.duplicaat && (
         <div className="notice warn" role="alert" style={{ marginBottom: 18 }}>
           <p style={{ marginBottom: 8 }}>
             <strong>
@@ -173,15 +170,17 @@ export function WineForm({ wine }: { wine?: Wine }) {
       )}
 
       <div className="knoprij">
-        {result.duplicaat && !bevestigd ? (
+        {result.duplicaat ? (
           <>
+            {/* Hiermee slaat de server de duplicaatcontrole over. */}
             <button
               className="btn btn-primary"
               type="submit"
+              name="bevestigd"
+              value="ja"
               disabled={pending}
-              onClick={() => setBevestigd(true)}
             >
-              Toch als aparte regel toevoegen
+              {pending ? 'Bezig…' : 'Toch als aparte regel toevoegen'}
             </button>
             <Link className="btn btn-quiet" href="/">Naar mijn kelder</Link>
           </>

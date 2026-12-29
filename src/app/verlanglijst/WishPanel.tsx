@@ -3,6 +3,7 @@
 import { useActionState, useState } from 'react';
 import { saveWish, deleteWish, buyWish, type FormResult } from '@/lib/actions';
 import { WINE_TYPES, type WishlistItem } from '@/lib/types';
+import { behoudInvoer } from '../behoudInvoer';
 
 const EMPTY: FormResult = {};
 
@@ -93,7 +94,7 @@ function WishForm({ item, onDone }: { item: WishlistItem | null; onDone: () => v
   );
 
   return (
-    <form action={action} className="panel" style={{ marginBottom: 26 }}>
+    <form action={action} onSubmit={behoudInvoer(action)} className="panel" style={{ marginBottom: 26 }}>
       {item && <input type="hidden" name="id" value={item.id} />}
       <p className="label" style={{ marginBottom: 16 }}>
         {item ? 'Wens bewerken' : 'Nieuwe wens'}
