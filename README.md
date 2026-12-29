@@ -11,7 +11,7 @@ Dit project brengt die app naar een gehoste versie met echte accounts en een dat
 | Pad | Wat |
 |---|---|
 | `src/` | De gehoste app: Next.js, Supabase, Row Level Security. |
-| `supabase/migrations/` | Het databaseschema. Draai `0001_init.sql` in de Supabase SQL-editor. |
+| `supabase/migrations/` | Het databaseschema. Draai de bestanden op volgorde in de Supabase SQL-editor. |
 | `legacy/wijnkelder.html` | Dennis' oorspronkelijke app als één bestand. Werkt zonder server. |
 | `docs/opzetten.md` | Wat je eenmalig in Supabase instelt, en hoe je alles nagaat. |
 | `docs/plan.md` | Het migratieplan, inclusief App Store-analyse. |
@@ -59,7 +59,7 @@ naar de gehoste versie.
 ## Tests draaien
 
 ```
-npm test              # 338 tests
+npm test              # 347 tests
 npm run test:legacy   # opent de oude app in Chromium, 33 controles
 ```
 

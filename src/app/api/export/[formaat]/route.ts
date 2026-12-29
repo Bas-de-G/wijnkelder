@@ -77,7 +77,7 @@ export async function GET(
       prod: w.producent ?? '', jaar: w.jaar ?? '', aantal: w.aantal,
       prijs: w.prijs ?? '', loc: w.locatie ?? '', van: w.drink_from ?? '',
       tm: w.drink_to ?? '', sterren: w.sterren, note: w.note ?? '',
-      herkomst: w.herkomst ?? '',
+      herkomst: w.herkomst ?? '', verkregen: w.verkregen_op ?? '',
     })),
     log: (log ?? []).map((e) => ({
       id: e.legacy_id ?? e.id, wid: e.wine_id, naam: e.naam_snapshot, type: e.type,

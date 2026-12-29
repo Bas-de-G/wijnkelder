@@ -12,6 +12,8 @@ export interface Wine {
   druif: string | null;
   producent: string | null;
   herkomst: string | null;
+  /** Datum zonder tijdstip, 'JJJJ-MM-DD'. */
+  verkregen_op: string | null;
   locatie: string | null;
   jaar: number | null;
   aantal: number;

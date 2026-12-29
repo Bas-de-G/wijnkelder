@@ -81,10 +81,17 @@ export function WineForm({ wine }: { wine?: Wine }) {
           </div>
         </div>
 
-        <div className="field">
-          <label htmlFor="herkomst">Hoe kom je eraan?</label>
-          <input id="herkomst" name="herkomst" placeholder="bijv. zelf gekocht, of gekregen van Peter"
-            defaultValue={wine?.herkomst ?? ''} />
+        <div className="grid-2">
+          <div className="field">
+            <label htmlFor="herkomst">Hoe kom je eraan?</label>
+            <input id="herkomst" name="herkomst" placeholder="bijv. gekregen van Peter"
+              defaultValue={wine?.herkomst ?? ''} />
+          </div>
+          <div className="field">
+            <label htmlFor="verkregen_op">Verkrijgingsdatum</label>
+            <input id="verkregen_op" name="verkregen_op" type="date" min="1800-01-01" max="2100-12-31"
+              className="mono-input" defaultValue={wine?.verkregen_op ?? ''} />
+          </div>
         </div>
       </fieldset>
 

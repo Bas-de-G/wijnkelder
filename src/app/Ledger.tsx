@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { drinkBadge, drinkProgress, currentYear, STATUS_ORDER, type DrinkStatus } from '@/lib/drinkwindow';
 import { parseNote } from '@/lib/sommelier';
+import { toonDatum } from '@/lib/datum';
 import { WINE_TYPES, type Wine, type WineType } from '@/lib/types';
 import {
   IconChevron, IconPlek, IconDruif, IconJaar, IconVak, IconPrijs, IconHerkomst,
@@ -289,6 +290,8 @@ function Kaart({
   if (wine.herkomst && wine.herkomst.trim().toLowerCase() !== 'zelf gekocht') {
     chips.push([<IconHerkomst key="h" />, wine.herkomst]);
   }
+  const verkregen = toonDatum(wine.verkregen_op);
+  if (verkregen) chips.push([<IconHerkomst key="v" />, `Verkregen op ${verkregen}`]);
 
   const paneelId = `kaart-${wine.id}`;
 

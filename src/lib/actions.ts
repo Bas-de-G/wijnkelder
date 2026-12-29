@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from './supabase/server';
 import { gebruikerId } from './auth';
 import { flessenNa } from './insights';
+import { leesDatum } from './datum';
 import { WINE_TYPES, type WineType } from './types';
 
 function str(v: FormDataEntryValue | null): string | null {
@@ -78,6 +79,7 @@ function fields(form: FormData) {
     druif: str(form.get('druif')),
     producent: str(form.get('producent')),
     herkomst: str(form.get('herkomst')),
+    verkregen_op: leesDatum(form.get('verkregen_op')),
     locatie: str(form.get('locatie')),
     jaar: int(form.get('jaar')),
     aantal: Math.max(0, int(form.get('aantal')) ?? 1),

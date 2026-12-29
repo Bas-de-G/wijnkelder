@@ -1,4 +1,5 @@
 import { drinkBadge, drinkProgress, currentYear } from '@/lib/drinkwindow';
+import { toonDatum } from '@/lib/datum';
 import type { Wine } from '@/lib/types';
 
 /**
@@ -12,6 +13,7 @@ export function WijnKern({ wine, year = currentYear() }: { wine: Wine; year?: nu
   const badge = drinkBadge(wine, year);
   const p = drinkProgress(wine, year);
   const n = Number(wine.aantal) || 0;
+  const verkregen = toonDatum(wine.verkregen_op);
 
   const feiten = [
     wine.type,
@@ -22,6 +24,7 @@ export function WijnKern({ wine, year = currentYear() }: { wine: Wine; year?: nu
     wine.locatie,
     wine.prijs != null && wine.prijs > 0 ? `€ ${wine.prijs.toFixed(2)}` : null,
     wine.herkomst && wine.herkomst.trim().toLowerCase() !== 'zelf gekocht' ? wine.herkomst : null,
+    verkregen ? `Verkregen op ${verkregen}` : null,
   ].filter(Boolean) as string[];
 
   return (
