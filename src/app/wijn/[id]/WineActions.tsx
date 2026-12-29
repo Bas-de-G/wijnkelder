@@ -3,6 +3,7 @@
 import { useActionState, useRef, useState } from 'react';
 import { drinkBottle, deleteWine, type FormResult } from '@/lib/actions';
 import type { Wine } from '@/lib/types';
+import { behoudInvoer } from '../../behoudInvoer';
 
 const EMPTY: FormResult = {};
 
@@ -25,7 +26,7 @@ export function WineActions({ wine, meteenOpen = false }: { wine: Wine; meteenOp
 
   if (open) {
     return (
-      <form action={action} className="panel">
+      <form action={action} onSubmit={behoudInvoer(action)} className="panel">
         <p className="label" style={{ marginBottom: 14 }}>
           {laatste ? 'Laatste fles geopend' : 'Fles geopend'}
         </p>
