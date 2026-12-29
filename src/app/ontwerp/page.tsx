@@ -21,7 +21,7 @@ const w = (
   to: number | null, aantal: number, regio: string, druif: string
 ): Wine => ({
   id: naam, cellar_id: 'demo', legacy_id: null, naam, type, regio, druif,
-  producent: null, herkomst: null, locatie: null, jaar, aantal, prijs: 30,
+  producent: null, herkomst: null, verkregen_op: null, locatie: null, jaar, aantal, prijs: 30,
   drink_from: from, drink_to: to, sterren: 4, note: null,
   created_at: '2026-01-01', updated_at: '2026-01-01', deleted_at: null,
 });

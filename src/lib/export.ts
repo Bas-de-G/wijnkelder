@@ -6,12 +6,12 @@ import type { Wine } from './types';
 
 export const EXPORT_HEADERS = [
   'Naam', 'Type', 'Regio', 'Druif', 'Producent', 'Oogstjaar', 'Flessen',
-  'Prijs (€)', 'Locatie', 'Herkomst', 'Drinken vanaf', 'Drinken t/m',
+  'Prijs (€)', 'Locatie', 'Herkomst', 'Verkregen op', 'Drinken vanaf', 'Drinken t/m',
   'Status', 'Sterren', 'Notities',
 ] as const;
 
 /** Breedte per kolom in tekens, voor Excel. */
-export const EXPORT_WIDTHS = [26, 12, 16, 20, 18, 10, 8, 11, 14, 18, 13, 13, 17, 8, 44];
+export const EXPORT_WIDTHS = [26, 12, 16, 20, 18, 10, 8, 11, 14, 18, 13, 13, 13, 17, 8, 44];
 
 export function exportRow(w: Wine, year = currentYear()): (string | number)[] {
   return [
@@ -25,6 +25,7 @@ export function exportRow(w: Wine, year = currentYear()): (string | number)[] {
     w.prijs ?? '',
     w.locatie ?? '',
     w.herkomst ?? '',
+    w.verkregen_op ?? '',
     w.drink_from ?? '',
     w.drink_to ?? '',
     drinkBadge(w, year).label,

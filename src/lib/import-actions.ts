@@ -60,7 +60,7 @@ export async function previewImport(_prev: ImportPreview, form: FormData): Promi
   const { supabase, id } = await cellarId();
   const { data: existing } = await supabase
     .from('wines')
-    .select('id, legacy_id, naam, jaar, type, regio, druif, producent, herkomst, locatie, aantal, prijs, drink_from, drink_to, sterren, note')
+    .select('id, legacy_id, naam, jaar, type, regio, druif, producent, herkomst, verkregen_op, locatie, aantal, prijs, drink_from, drink_to, sterren, note')
     .eq('cellar_id', id)
     .is('deleted_at', null);
 

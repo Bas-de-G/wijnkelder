@@ -5,6 +5,7 @@
 // dezelfde back-up twee keer aanlevert krijgt geen duplicaten, en wie de oude
 // app blijft gebruiken kan tussendoor zo vaak overzetten als hij wil.
 
+import { leesDatum } from './datum';
 import { WINE_TYPES, type WineType } from './types';
 
 export interface LegacyWine {
@@ -23,6 +24,8 @@ export interface LegacyWine {
   sterren?: string | number;
   note?: string;
   herkomst?: string;
+  /** 'JJJJ-MM-DD'. Kent de oude app niet; alleen onze eigen back-ups hebben dit veld. */
+  verkregen?: string;
 }
 
 export interface LegacyLog {
@@ -90,6 +93,7 @@ export interface MappedWine {
   druif: string | null;
   producent: string | null;
   herkomst: string | null;
+  verkregen_op: string | null;
   locatie: string | null;
   jaar: number | null;
   /** null = stond niet in de back-up. Bij bijwerken blijft de bestaande waarde dan staan. */
@@ -153,6 +157,7 @@ export function mapWine(w: LegacyWine): MappedWine {
     druif: text(w.druif),
     producent: text(w.prod),
     herkomst: text(w.herkomst),
+    verkregen_op: leesDatum(w.verkregen),
     locatie: text(w.loc),
     jaar: clampYear(whole(w.jaar)),
     aantal: aantal === null ? null : Math.max(0, aantal),
@@ -216,7 +221,7 @@ export interface ImportPlan {
 }
 
 const MATCH_FIELDS: Array<keyof MappedWine> = [
-  'naam', 'type', 'regio', 'druif', 'producent', 'herkomst', 'locatie',
+  'naam', 'type', 'regio', 'druif', 'producent', 'herkomst', 'verkregen_op', 'locatie',
   'jaar', 'aantal', 'prijs', 'drink_from', 'drink_to', 'sterren', 'note',
 ];
 

@@ -9,6 +9,8 @@ const w = (p: Partial<Wine> & { naam: string }): Wine => ({
   created_at: '', updated_at: '', deleted_at: null, ...p,
 } as Wine);
 
+const STATUS = EXPORT_HEADERS.indexOf('Status');
+
 describe('kolommen', () => {
   it('heeft voor elke kolom een breedte', () => {
     expect(EXPORT_WIDTHS).toHaveLength(EXPORT_HEADERS.length);
@@ -20,8 +22,8 @@ describe('kolommen', () => {
 
   it('zet de status erbij, berekend op het meegegeven jaar', () => {
     const rij = exportRow(w({ naam: 'x', drink_from: 2020, drink_to: 2024 }), 2026);
-    expect(rij[12]).toBe('Over hoogtepunt');
-    expect(exportRow(w({ naam: 'x', drink_from: 2020, drink_to: 2030 }), 2026)[12]).toBe('Nu drinken');
+    expect(rij[STATUS]).toBe('Over hoogtepunt');
+    expect(exportRow(w({ naam: 'x', drink_from: 2020, drink_to: 2030 }), 2026)[STATUS]).toBe('Nu drinken');
   });
 
   it('laat lege velden leeg in plaats van "null" te schrijven', () => {

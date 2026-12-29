@@ -36,6 +36,8 @@ terecht is gekomen.
   afgeschermd op databaseniveau, niet alleen in de interface.
 - **Synchronisatie tussen apparaten** zonder back-ups heen en weer te sturen.
 - **Zachte verwijdering.** Een verwijderde wijn is in de database terug te halen.
+- **Verkrijgingsdatum.** Wanneer je een wijn kreeg of kocht. Staat op de kaart en in de export; in
+  de JSON-back-up heet het veld `verkregen`, dat de oude app niet kent.
 
 ## Waar we van het origineel zijn afgeweken
 

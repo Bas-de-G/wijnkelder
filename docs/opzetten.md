@@ -6,7 +6,8 @@ Twee dingen moeten éénmalig in Supabase gebeuren; de rest is `npm install`.
 ## 1. Het schema aanmaken
 
 Open in Supabase **SQL Editor → New query**, plak de inhoud van
-[`supabase/migrations/0001_init.sql`](../supabase/migrations/0001_init.sql) en draai hem.
+[`supabase/migrations/0001_init.sql`](../supabase/migrations/0001_init.sql) en draai hem. Doe
+daarna hetzelfde met de volgende bestanden in die map, op volgorde van nummer.
 
 Dat maakt de tabellen, zet Row Level Security aan op alles, en installeert een trigger die bij
 elke registratie automatisch een profiel en een lege kelder aanmaakt.
@@ -15,7 +16,7 @@ Liever vanaf de commandline? Met het databasewachtwoord uit **Project Settings �
 
 ```
 psql "postgresql://postgres:WACHTWOORD@db.<project>.supabase.co:5432/postgres" \
-  -f supabase/migrations/0001_init.sql
+  -f supabase/migrations/0001_init.sql -f supabase/migrations/0002_verkregen_op.sql
 ```
 
 Controleer daarna onder **Table Editor** dat `wines`, `cellars`, `drink_log`, `wishlist` en
